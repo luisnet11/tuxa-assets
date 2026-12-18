@@ -2,10 +2,11 @@
   "name": "Tuxachain DApp Registry",
   "timestamp": "2026-12-18T00:00:00Z",
   "version": { "major": 1, "minor": 0, "patch": 0 },
-  "dapps": []
-}
-{
   "dapps": [
-    { "folder": "_example", "address": "0x382dfe851e9dad61d1f31d2c064f40590f4b0ca9", "name": "Example DApp" }
+    {
+      "folder": "_example",
+      "address": "0x382dfe851e9dad61d1f31d2c064f40590f4b0ca9",
+      "name": "Example DApp"
+    }
   ]
 }
