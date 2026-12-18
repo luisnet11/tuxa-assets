@@ -1,64 +1,36 @@
-# Tuxa-Assets
+---
 
-Registro de tokens nativos de **Tuxachain** (oficiales de la red + comunidad curada) y sus logos.
+## Añadir una DApp
 
-## Estructura
+Las DApps conocidas (DEX, lending, NFTs, etc.) se registran en `dapp-registry.json`.
 
-    tuxa-assets/
-    |-- README.md
-    |-- tokenlist.json          <- indice de todos los tokens
-    `-- tokens/
-        `-- <folder>/
-            |-- token.json      <- metadatos completos
-            `-- logo.svg        <- logo (SVG, max 100 KB)
-
-## Como anadir un token
-
-### Paso 1: Crear carpeta
-
-Dentro de `tokens/`, crea una carpeta con nombre corto y unico (ej: `bles`).
-
-### Paso 2: Crear `token.json`
-
-Dentro de la carpeta, crea `token.json`:
+### Estructura de una entrada
 
     {
-      "address": "0x...",
-      "name": "Nombre del Token",
-      "symbol": "TKN",
-      "decimals": 18,
-      "type": "native",
-      "isStable": false
+      "address": "0x<dirección del contrato>",
+      "name": "Nombre DApp",
+      "category": "DeFi",
+      "logoURI": "https://cdn.jsdelivr.net/gh/luisnet11/tuxa-assets@main/dapps/<folder>/logo.svg",
+      "methods": {
+        "0x<selector8bytes>": { "kind": "swap", "label": "Swap" }
+      }
     }
 
-Campos:
+### Campos
 
-- `address`: direccion del contrato (checksum EIP-55)
-- `name`: nombre completo
-- `symbol`: simbolo corto
-- `decimals`: decimales del token
-- `type`: siempre "native" (tokens creados en Tuxachain, no punteados)
-- `isStable`: `true` si es stablecoin
+- `address`: dirección del contrato principal (lowercase). Requerido.
+- `name`: nombre visible de la DApp. Requerido.
+- `category`: "DeFi", "NFT", "Gaming", "Social" (opcional, informativo).
+- `logoURI`: URL jsDelivr al logo. Requerido si hay logo, o `null`.
+- `methods`: mapa de selectores a `{ kind, label }`. Opcional.
 
-### Paso 3: Subir el logo
+### Valores de `kind` (extensibles)
 
-En la misma carpeta, sube el logo como `logo.svg`.
+Los `kind` conocidos hoy son: `swap`, `approve`, `bridge`, `contract`.
 
-- Max 100 KB
-- Sin `<script>`, `<foreignObject>`, `on*=`, `javascript:`
+Cuando se necesite uno nuevo (ej. `stake`, `claim`, `mint`), se añade:
 
-### Paso 4: Anadir entrada al indice `tokenlist.json`
+1. El `kind` en el registro (data, sin código).
+2. (Opcional) El visual en `src/config/dappKinds.config.js` de la wallet.
 
-    {
-      "folder": "bles",
-      "address": "0x...",
-      "symbol": "TKN"
-    }
-
-### Paso 5: Commit + Pull Request
-
-## Servido via CDN
-
-- Indice: `https://raw.githubusercontent.com/luisnet11/tuxa-assets/main/tokenlist.json`
-- Metadatos: `https://raw.githubusercontent.com/luisnet11/tuxa-assets/main/tokens/<folder>/token.json`
-- Logo: `https://cdn.jsdelivr.net/gh/luisnet11/tuxa-assets@main/tokens/<folder>/logo.svg`
+Sin el paso 2, el kind funciona con el visual de `contract` (burbuja gris).
