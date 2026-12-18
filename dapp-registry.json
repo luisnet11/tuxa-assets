@@ -4,3 +4,8 @@
   "version": { "major": 1, "minor": 0, "patch": 0 },
   "dapps": []
 }
+{
+  "dapps": [
+    { "folder": "_example", "address": "0x0000000000000000000000000000000000000001", "name": "Example DApp" }
+  ]
+}
