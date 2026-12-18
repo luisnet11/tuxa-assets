@@ -1,7 +1,7 @@
 {
-  "name": "Tuxachain Official List",
-  "timestamp": "2026-12-15T00:00:00Z",
-  "version": { "major": 1, "minor": 2, "patch": 0 },
+  "name": "Tuxachain Token Registry",
+  "timestamp": "2026-12-18T00:00:00Z",
+  "version": { "major": 2, "minor": 0, "patch": 0 },
   "tokens": [
     {
       "address": "0x8bec47865ade3b172a928df8f990bc7f2a3b9f79",
