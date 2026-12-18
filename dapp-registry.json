@@ -6,6 +6,6 @@
 }
 {
   "dapps": [
-    { "folder": "_example", "address": "0xC42C30aC6Cc15faC9bD938618BcaA1a1FaE8501d", "name": "Example DApp" }
+    { "folder": "_example", "address": "0x382Dfe851E9DaD61d1f31d2c064f40590F4b0Ca9", "name": "Example DApp" }
   ]
 }
