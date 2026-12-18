@@ -1,0 +1,9 @@
+{
+  "address": "0x0000000000000000000000000000000000000001",
+  "name": "Example DApp",
+  "category": "DeFi",
+  "methods": {
+    "0x38ed1739": { "kind": "swap", "label": "Swap" },
+    "0x095ea7b3": { "kind": "approve", "label": "Approve" }
+  }
+}
